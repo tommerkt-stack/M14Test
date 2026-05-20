@@ -1,0 +1,6 @@
+node_modules/
+temporary screenshots/
+shot-bottom.mjs
+screenshot-bottom.mjs
+.claude/
+*.log

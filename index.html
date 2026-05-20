@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M14 Management — Holger Merkt | Interim Management & Projektrettung</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        teal:  { DEFAULT: '#f97316', dark: '#e06010' },
+        navy:  { DEFAULT: '#0b2d6e', light: '#1a3d7e' },
+        coral: '#ff3131',
+        site:  '#f6f8ff',
+        muted: '#798283',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        pill: '9999px',
+      },
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { -webkit-font-smoothing: antialiased; }
+  .badge-dot { animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(.8);} }
+  .faq-ans { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-item.open .faq-ans { max-height: 400px; }
+  .faq-item.open .faq-ico { transform: rotate(45deg); background: #0b2d6e; color: white; }
+  .faq-ico { transition: transform .3s, background .2s; }
+  .blob-1 { background: radial-gradient(circle, rgba(11,45,110,.07) 0%, transparent 70%); }
+  .blob-2 { background: radial-gradient(circle, rgba(249,115,22,.18) 0%, transparent 70%); }
+  .fade { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .fade.in { opacity: 1; transform: translateY(0); }
+  .ind-card:hover { border-color: #f97316; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,.1); }
+  .feat-teal { background: rgba(249,115,22,.06); }
+  .svc-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .svc-card:hover { border-color: #f97316; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(249,115,22,.12); }
+  .ref-card:hover { border-color: #f97316; box-shadow: 0 6px 20px rgba(249,115,22,.08); }
+  .ref-card { transition: border-color .2s, box-shadow .2s; }
+  /* Background paths */
+  #bgPaths { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:0; }
+  #bgPaths svg { position:absolute; inset:0; width:100%; height:100%; }
+  #bgPaths path { will-change: stroke-dashoffset; }
+</style>
+</head>
+<body class="bg-site font-sans text-navy overflow-x-hidden">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-black/5 shadow-sm">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12 h-16 md:h-20 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 no-underline">
+      <img src="brand_assets/logo.jpg" alt="M14 Management" class="h-10 md:h-16 w-auto object-contain">
+    </a>
+    <ul class="hidden md:flex items-center gap-0.5 list-none m-0 p-0">
+      <li><a href="#leistungen" class="text-navy text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-site transition-colors no-underline">Leistungen</a></li>
+      <li><a href="#ueber-mich" class="text-navy text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-site transition-colors no-underline">Über mich</a></li>
+      <li><a href="#branchen" class="text-navy text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-site transition-colors no-underline">Branchen</a></li>
+      <li><a href="#referenzen" class="text-navy text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-site transition-colors no-underline">Referenzen</a></li>
+      <li><a href="#kontakt" class="text-navy text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-site transition-colors no-underline">Kontakt</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="#kontakt" class="px-4 py-1.5 md:px-5 md:py-2 rounded-pill text-xs md:text-sm font-semibold bg-teal text-white hover:bg-teal-dark hover:-translate-y-px transition-all no-underline">Kontakt aufnehmen</a>
+      <button id="navToggle" class="md:hidden flex flex-col justify-center gap-[5px] w-9 h-9 p-1.5 rounded-lg hover:bg-site transition-colors" aria-label="Menü öffnen">
+        <span class="block w-full h-0.5 bg-navy rounded transition-all"></span>
+        <span class="block w-full h-0.5 bg-navy rounded transition-all"></span>
+        <span class="block w-5 h-0.5 bg-navy rounded transition-all"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden border-t border-black/5 bg-white/98 px-5 py-3">
+    <ul class="flex flex-col list-none m-0 p-0">
+      <li><a href="#leistungen" onclick="closeMobileMenu()" class="block text-navy text-sm font-medium px-3 py-3 rounded-lg hover:bg-site transition-colors no-underline border-b border-gray-100">Leistungen</a></li>
+      <li><a href="#ueber-mich" onclick="closeMobileMenu()" class="block text-navy text-sm font-medium px-3 py-3 rounded-lg hover:bg-site transition-colors no-underline border-b border-gray-100">Über mich</a></li>
+      <li><a href="#branchen" onclick="closeMobileMenu()" class="block text-navy text-sm font-medium px-3 py-3 rounded-lg hover:bg-site transition-colors no-underline border-b border-gray-100">Branchen</a></li>
+      <li><a href="#referenzen" onclick="closeMobileMenu()" class="block text-navy text-sm font-medium px-3 py-3 rounded-lg hover:bg-site transition-colors no-underline border-b border-gray-100">Referenzen</a></li>
+      <li><a href="#kontakt" onclick="closeMobileMenu()" class="block text-navy text-sm font-medium px-3 py-3 rounded-lg hover:bg-site transition-colors no-underline">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative overflow-hidden py-20 md:py-24 bg-site">
+  <div id="bgPaths" aria-hidden="true"></div>
+  <div class="blob-1 absolute -top-20 -left-24 w-96 h-96 rounded-full pointer-events-none"></div>
+  <div class="blob-2 absolute -bottom-16 -right-16 w-80 h-80 rounded-full pointer-events-none"></div>
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12 relative z-10">
+    <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+      <div class="fade">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-teal/10 text-teal-dark border border-teal/25 mb-5">
+          <span class="badge-dot w-2 h-2 rounded-full bg-teal"></span> Interim Management · Projektrettung · Technische Führung
+        </div>
+        <h1 class="text-[38px] md:text-[52px] font-black leading-[1.08] tracking-[-1.5px] md:tracking-[-2px] text-navy mb-5">Technik.<br>Struktur.<br>Wirkung.</h1>
+        <p class="text-[17px] text-muted leading-relaxed mb-8 max-w-[420px]">Holger Merkt begleitet Industrieunternehmen mit über 25 Jahren Erfahrung — von der Krise zur nachhaltigen Leistung in Automotive, Medizintechnik, Maschinenbau und mehr.</p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#kontakt" class="px-6 py-2.5 rounded-pill text-sm font-semibold bg-navy text-white hover:bg-navy-light hover:-translate-y-px transition-all no-underline">Jetzt Kontakt aufnehmen</a>
+          <a href="#leistungen" class="px-6 py-2.5 rounded-pill text-sm font-semibold border-[1.5px] border-gray-200 text-navy hover:border-navy transition-colors no-underline">Leistungen entdecken →</a>
+        </div>
+      </div>
+      <div class="fade [transition-delay:150ms] flex justify-center">
+        <div class="relative w-full max-w-[480px] rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/hp_um1-15447878-808h.png"
+               alt="Holger Merkt — M14 Management"
+               class="w-full h-auto object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS / QUOTE -->
+<section class="bg-white py-20">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8 mb-10 md:mb-14 text-center">
+      <div>
+        <div class="text-[32px] md:text-[42px] font-black text-navy tracking-[-1px] md:tracking-[-1.5px] leading-none">25+</div>
+        <div class="text-sm text-muted font-medium mt-2">Jahre Erfahrung</div>
+      </div>
+      <div>
+        <div class="text-[32px] md:text-[42px] font-black text-navy tracking-[-1px] md:tracking-[-1.5px] leading-none">200+</div>
+        <div class="text-sm text-muted font-medium mt-2">abgeschlossene Projekte</div>
+      </div>
+      <div>
+        <div class="text-[32px] md:text-[42px] font-black tracking-[-1px] md:tracking-[-1.5px] leading-none" style="color:#f97316">+48%</div>
+        <div class="text-sm text-muted font-medium mt-2">Produktivitätssteigerung</div>
+      </div>
+      <div>
+        <div class="text-[42px] font-black text-coral tracking-[-1.5px] leading-none">−25%</div>
+        <div class="text-sm text-muted font-medium mt-2">Zykluszeit-Reduktion</div>
+      </div>
+    </div>
+    <div class="fade max-w-[580px] mx-auto bg-site border border-gray-200 rounded-2xl p-8">
+      <div class="mb-3">
+        <div class="font-bold text-sm text-navy">Holger Merkt — Geschäftsführer, M14 Management</div>
+      </div>
+      <p class="text-[14px] text-[#4a5568] leading-relaxed">„Die Industrie braucht keine Konzepte — sie braucht Macher, die Verantwortung übernehmen, Strukturen schaffen und messbare Ergebnisse liefern. Genau das ist mein Anspruch seit über 25 Jahren."</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN — Feature rows -->
+<section id="leistungen" class="py-24 bg-site">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade text-center mb-16">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-teal/10 text-teal-dark border border-teal/25 mb-5">
+        <span class="badge-dot w-2 h-2 rounded-full bg-teal"></span> Leistungen
+      </div>
+      <h2 class="text-[28px] md:text-[44px] font-black tracking-[-0.8px] md:tracking-[-1.2px] text-navy mb-2.5">Sieben Kernkompetenzen.</h2>
+      <p class="text-[17px] text-muted">Interim Impact Management für Industrieunternehmen.</p>
+    </div>
+
+    <!-- Feature A: Projektmanagement -->
+    <div class="fade grid md:grid-cols-2 gap-10 md:gap-10 md:gap-20 items-center mb-12 md:mb-24">
+      <div>
+        <h3 class="text-[28px] font-black tracking-[-0.5px] text-navy mb-3.5">Projektmanagement & Taskforce</h3>
+        <p class="text-[15px] text-muted leading-[1.75]">Krisenintervention und termingerechte Projektlieferung. M14 Management übernimmt die operative Führung kritischer Projekte, stabilisiert eskalierende Situationen und bringt Teams zuverlässig ins Ziel — mit klarer Struktur, voller Verantwortungsübernahme und nachgewiesenen Ergebnissen.</p>
+      </div>
+      <div class="flex justify-center">
+        <div class="relative w-full max-w-[480px] rounded-2xl overflow-hidden shadow-sm">
+          <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/hp_PM-TF1-628w.png"
+               alt="Projektmanagement & Taskforce" class="w-full h-auto object-cover rounded-2xl">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-navy/50 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature B: Safety (teal bg) -->
+    <div class="fade feat-teal rounded-2xl md:rounded-3xl px-5 py-10 md:px-14 md:py-14 -mx-5 md:-mx-12 mb-12 md:mb-24">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-20 items-center">
+        <div class="flex justify-center order-2 md:order-1">
+          <div class="relative w-full max-w-[480px] rounded-2xl overflow-hidden shadow-sm">
+            <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/AdobeStock_743350216-628w.jpeg"
+                 alt="Safety, Standards & Risikomanagement" class="w-full h-auto object-cover rounded-2xl">
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-navy/40 to-transparent"></div>
+          </div>
+        </div>
+        <div class="order-1 md:order-2">
+          <h3 class="text-[28px] font-black tracking-[-0.5px] text-navy mb-3.5">Safety, Standards & Risikomanagement</h3>
+          <p class="text-[15px] text-muted leading-[1.75]">ISO-Compliance und FMEA-Moderation für regulierte Industrien. Systematische Risikoanalyse, Normenumsetzung und Qualitätssicherung nach internationalen Standards — für Automotive (IATF 16949), Medizintechnik, Luftfahrt (AS9100) und weitere sicherheitskritische Bereiche.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature C: Business Development -->
+    <div class="fade grid md:grid-cols-2 gap-10 md:gap-20 items-center">
+      <div>
+        <h3 class="text-[28px] font-black tracking-[-0.5px] text-navy mb-3.5">Technical Business Development & Innovation</h3>
+        <p class="text-[15px] text-muted leading-[1.75]">Produktstrategie und Marktvalidierung für technologiegetriebene Unternehmen. Von der Idee zur marktfähigen Lösung — mit klarem Fokus auf technische Machbarkeit, Kundenmehrwert und wirtschaftliche Tragfähigkeit. Dokumentiertes Ergebnis: Umsatz verdoppelt.</p>
+      </div>
+      <div class="flex justify-center">
+        <div class="relative w-full max-w-[480px] rounded-2xl overflow-hidden shadow-sm">
+          <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/AdobeStock_323181713-628w.jpeg"
+               alt="Technical Business Development & Innovation" class="w-full h-auto object-cover rounded-2xl">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-navy/40 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEITERE LEISTUNGEN -->
+<section class="py-24 bg-site relative overflow-hidden">
+  <canvas id="shaderCanvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.55;z-index:0;"></canvas>
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12 relative" style="z-index:1;">
+    <div class="fade text-center mb-16">
+      <div class="inline-flex items-center px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-navy/5 text-navy border border-navy/10 mb-5">Weitere Leistungen</div>
+      <h2 class="text-[28px] md:text-[44px] font-black tracking-[-0.8px] md:tracking-[-1.2px] text-navy mb-2.5">Vollständige operative Unterstützung.</h2>
+      <p class="text-[17px] text-muted max-w-[520px] mx-auto">Von Lean Management bis zur Interim-Geschäftsführung — M14 Management deckt das vollständige Spektrum industrieller Führungsaufgaben ab.</p>
+    </div>
+
+    <div class="flex flex-col gap-10 md:gap-16">
+      <!-- Lean & Process -->
+      <div class="fade grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+        <div class="flex justify-center">
+          <div class="relative w-full max-w-[360px] rounded-2xl overflow-hidden shadow-sm">
+            <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/hp_Lean-628w.png"
+                 alt="Lean & Prozessmanagement" class="w-full h-auto object-cover rounded-2xl">
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-navy/40 to-transparent"></div>
+          </div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-[20px] p-5 md:p-9 shadow-sm svc-card">
+          <span class="inline-flex items-center px-3 py-1 rounded-pill text-[11px] font-bold bg-teal/8 text-teal-dark border border-teal/15 mb-4">Prozessoptimierung</span>
+          <h3 class="text-[24px] font-black tracking-[-0.3px] text-navy mb-3">Lean & Prozessmanagement</h3>
+          <p class="text-[14px] text-muted leading-[1.75] mb-6">Effizienzsteigerungen für den Mittelstand — mit messbaren Ergebnissen. M14 Management implementiert Lean-Methoden, eliminiert Verschwendung und schafft schlanke, skalierbare Prozesse. Dokumentiert: −25% Zykluszeit, +48% Produktivität.</p>
+          <a href="#kontakt" class="inline-flex px-5 py-2.5 rounded-pill text-[13px] font-semibold bg-navy text-white hover:bg-navy-light hover:-translate-y-px transition-all no-underline">Jetzt anfragen</a>
+        </div>
+      </div>
+
+      <!-- Aufbau technischer Einheiten -->
+      <div class="fade grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+        <div class="bg-white border border-gray-200 rounded-[20px] p-5 md:p-9 shadow-sm order-2 md:order-1 svc-card">
+          <span class="inline-flex items-center px-3 py-1 rounded-pill text-[11px] font-bold bg-coral/8 text-coral border border-coral/15 mb-4">Aufbau & Skalierung</span>
+          <h3 class="text-[24px] font-black tracking-[-0.3px] text-navy mb-3">Aufbau Technischer Einheiten</h3>
+          <p class="text-[14px] text-muted leading-[1.75] mb-6">Skalierung von Projektmanagement, Entwicklung und Produktion aus dem Stand. M14 Management baut technische Teams und Abteilungen von Grund auf auf — mit klaren Prozessen, der richtigen Struktur und nachhaltigem Aufbau zur operativen Eigenständigkeit.</p>
+          <a href="#kontakt" class="inline-flex px-5 py-2.5 rounded-pill text-[13px] font-semibold bg-navy text-white hover:bg-navy-light hover:-translate-y-px transition-all no-underline">Jetzt anfragen</a>
+        </div>
+        <div class="flex justify-center order-1 md:order-2">
+          <div class="relative w-full max-w-[360px] rounded-2xl overflow-hidden shadow-sm">
+            <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/hp_te-628w.png"
+                 alt="Aufbau Technischer Einheiten" class="w-full h-auto object-cover rounded-2xl">
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-navy/40 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Change / KI -->
+      <div class="fade grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+        <div class="flex justify-center">
+          <div class="relative w-full max-w-[360px] rounded-2xl overflow-hidden shadow-sm">
+            <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/AdobeStock_273431842-628w.png"
+                 alt="Change Management, KI & Digitalisierung" class="w-full h-auto object-cover rounded-2xl">
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-navy/40 to-transparent"></div>
+          </div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-[20px] p-5 md:p-9 shadow-sm svc-card">
+          <span class="inline-flex items-center px-3 py-1 rounded-pill text-[11px] font-bold bg-teal/8 text-teal-dark border border-teal/15 mb-4">Digitalisierung</span>
+          <h3 class="text-[24px] font-black tracking-[-0.3px] text-navy mb-3">Change Management, KI & Digitalisierung</h3>
+          <p class="text-[14px] text-muted leading-[1.75] mb-6">Digitale Transformation in der Industrie — mit Fokus auf Akzeptanz, Effizienz und nachhaltigem Wandel. M14 Management begleitet Unternehmen auf dem Weg von analogen zu KI-gestützten Prozessen und implementiert praxisnahe Lösungen, die sofort wirken.</p>
+          <a href="#kontakt" class="inline-flex px-5 py-2.5 rounded-pill text-[13px] font-semibold bg-navy text-white hover:bg-navy-light hover:-translate-y-px transition-all no-underline">Jetzt anfragen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERIM CEO/COO — Dark feature strip -->
+<section class="py-20 bg-navy">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+      <div>
+        <span class="inline-flex items-center px-3 py-1 rounded-pill text-[11px] font-bold bg-teal/10 text-teal border border-teal/20 mb-5">Höchste Führungsebene</span>
+        <h2 class="text-[26px] md:text-[36px] font-black tracking-[-0.5px] md:tracking-[-0.8px] text-white mb-4">Interim CEO / COO</h2>
+        <p class="text-[15px] text-white/60 leading-[1.75] mb-6">Strategische operative Führung auf höchster Ebene. M14 Management übernimmt als Interim-Geschäftsführer oder COO die vollständige operative Verantwortung — in Krisenzeiten, bei Führungswechseln oder für Restrukturierungen. Mit dem Ziel, das Unternehmen stärker zu hinterlassen, als es vorgefunden wurde.</p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#kontakt" class="px-6 py-2.5 rounded-pill text-sm font-semibold bg-teal text-white hover:bg-teal-dark hover:-translate-y-px transition-all no-underline">Gespräch anfragen</a>
+          <a href="#referenzen" class="px-6 py-2.5 rounded-pill text-sm font-semibold border border-white/20 text-white/80 hover:border-white/50 transition-colors no-underline">Referenzen ansehen →</a>
+        </div>
+      </div>
+      <div class="fade [transition-delay:150ms]">
+        <div class="relative rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/hp_CEO-628w.png"
+               alt="Interim CEO / COO" class="w-full h-auto object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 grid grid-cols-3 gap-3">
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center">
+              <div class="text-[20px] font-black text-teal tracking-[-0.5px]">C-Suite</div>
+              <div class="text-[10px] text-white/60">Führung</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center">
+              <div class="text-[20px] font-black text-white tracking-[-0.5px]">7</div>
+              <div class="text-[10px] text-white/60">Branchen</div>
+            </div>
+            <div class="bg-teal/20 backdrop-blur-sm rounded-xl p-3 text-center">
+              <div class="text-[20px] font-black text-teal tracking-[-0.5px]">2×</div>
+              <div class="text-[10px] text-white/60">Umsatz ↑</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHEN -->
+<section id="branchen" class="py-24 bg-white">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade text-center mb-12">
+      <div class="inline-flex items-center px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-navy/5 text-navy border border-navy/10 mb-5">Branchen</div>
+      <h2 class="text-[28px] md:text-[44px] font-black tracking-[-0.8px] md:tracking-[-1.2px] text-navy mb-2.5">Expertise in der Industrie.</h2>
+      <p class="text-[17px] text-muted">M14 Management ist dort zuhause, wo Technik, Präzision und Zuverlässigkeit zählen.</p>
+    </div>
+    <div class="fade grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+      <div class="ind-card border-[1.5px] border-navy rounded-2xl p-5 cursor-pointer bg-navy">
+        <div class="font-bold text-[15px] text-white mb-2">Automotive</div>
+        <div class="text-xs text-teal font-semibold">Kernbranche</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Medizintechnik</div>
+        <div class="text-xs text-muted">Reguliert</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Maschinenbau</div>
+        <div class="text-xs text-muted">Mittelstand</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Luft- &amp; Raumfahrt</div>
+        <div class="text-xs text-muted">AS9100</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Robotik</div>
+        <div class="text-xs text-muted">Automation</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Optik</div>
+        <div class="text-xs text-muted">Hightech</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Lithografie</div>
+        <div class="text-xs text-muted">Halbleiter</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Aluminiumverarbeitung</div>
+        <div class="text-xs text-muted">Supply Chain</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">FTS / AGV</div>
+        <div class="text-xs text-muted">Intralogistik</div>
+      </div>
+      <div class="ind-card border-[1.5px] border-gray-200 rounded-2xl p-5 cursor-pointer transition-all bg-white">
+        <div class="font-bold text-[15px] text-navy mb-2">Weitere</div>
+        <div class="text-xs text-muted">Auf Anfrage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber-mich" class="py-24 bg-site">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade text-center mb-16">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-teal/10 text-teal-dark border border-teal/25 mb-5">
+        <span class="badge-dot w-2 h-2 rounded-full bg-teal"></span> Über mich
+      </div>
+      <h2 class="text-[28px] md:text-[44px] font-black tracking-[-0.8px] md:tracking-[-1.2px] text-navy mb-2.5">Holger Merkt.</h2>
+      <p class="text-[17px] text-muted">Interim Manager. Macher. Ergebnisorientiert.</p>
+    </div>
+    <div class="fade grid md:grid-cols-2 gap-8 md:gap-16 items-start">
+      <!-- Portrait photo -->
+      <div class="relative rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://le-de.cdn-website.com/f20d56e7acaf45e8b386d51a69ac23fe/dms3rep/multi/opt/Bild1-679w.png"
+             alt="Holger Merkt — M14 Management"
+             class="w-full h-auto object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-6">
+          <div class="font-black text-[22px] text-white tracking-[-0.3px]">Holger Merkt</div>
+          <div class="text-sm text-white/70 mt-0.5">Geschäftsführer, M14 Management</div>
+        </div>
+      </div>
+      <!-- Text + stats -->
+      <div>
+        <p class="text-[15px] text-muted leading-[1.8] mb-5">Über 25 Jahre operative Führungserfahrung in der Industrie — von der Krise zur Transformation. Holger Merkt ist Spezialist für Situationen, in denen es auf schnelles Handeln, klare Strukturen und messbaren Output ankommt.</p>
+        <p class="text-[15px] text-muted leading-[1.8] mb-8">Als Interim Manager übernimmt er Verantwortung, wo andere Konzepte liefern: im laufenden Betrieb, in der Krise, beim Aufbau neuer Einheiten oder bei der Übergabe an die nächste Führungsgeneration.</p>
+        <a href="#kontakt" class="inline-flex px-6 py-2.5 rounded-pill text-sm font-semibold bg-navy text-white hover:bg-navy-light hover:-translate-y-px transition-all no-underline mb-8">Kontakt aufnehmen</a>
+        <div class="grid grid-cols-2 gap-3 mt-8">
+          <div class="bg-white border border-gray-200 rounded-2xl p-5">
+            <div class="text-[26px] font-black text-navy tracking-[-1px] mb-1">25+</div>
+            <div class="text-sm text-muted font-medium">Jahre Erfahrung</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-2xl p-5">
+            <div class="text-[26px] font-black text-navy tracking-[-1px] mb-1">200+</div>
+            <div class="text-sm text-muted font-medium">Projekte</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-2xl p-5">
+            <div class="text-[26px] font-black tracking-[-1px] mb-1" style="color:#f97316">+48%</div>
+            <div class="text-sm text-muted font-medium">Produktivität</div>
+          </div>
+          <div class="bg-navy rounded-2xl p-5">
+            <div class="text-sm text-white/50 mb-0.5">Ergebnis</div>
+            <div class="text-[18px] font-black text-teal tracking-[-0.3px]">Umsatz ×2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENZEN -->
+<section id="referenzen" class="py-24 bg-white">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade text-center mb-12">
+      <div class="inline-flex items-center px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-navy/5 text-navy border border-navy/10 mb-5">Referenzen</div>
+      <h2 class="text-[28px] md:text-[44px] font-black tracking-[-0.8px] md:tracking-[-1.2px] text-navy mb-2.5">Bekannte Kunden & Partner.</h2>
+      <p class="text-[17px] text-muted">Unternehmen, die auf M14 Management vertrauen — von Mittelstand bis internationalen Konzernen.</p>
+    </div>
+    <div class="fade grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mb-16">
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">Aluforge GmbH</div>
+        <div class="text-[11px] text-muted mt-1">Aluminiumverarbeitung</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">DLR</div>
+        <div class="text-[11px] text-muted mt-1">Luft- &amp; Raumfahrt</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">ASML Berlin</div>
+        <div class="text-[11px] text-muted mt-1">Halbleiter / Lithografie</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">Roto Frank</div>
+        <div class="text-[11px] text-muted mt-1">Maschinenbau</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">LEIBER Poland</div>
+        <div class="text-[11px] text-muted mt-1">Fertigung</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">IPR</div>
+        <div class="text-[11px] text-muted mt-1">Robotik</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">Optotune</div>
+        <div class="text-[11px] text-muted mt-1">Optik / Hightech</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">Henke-Sass Wolf</div>
+        <div class="text-[11px] text-muted mt-1">Medizintechnik</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">FLT Automation</div>
+        <div class="text-[11px] text-muted mt-1">FTS / AGV</div>
+      </div>
+      <div class="ref-card border-[1.5px] border-gray-200 rounded-2xl p-5 bg-white text-center">
+        <div class="font-bold text-[13px] text-navy">NC Technik</div>
+        <div class="text-[11px] text-muted mt-1">CNC / Fertigung</div>
+      </div>
+    </div>
+
+    <!-- Recent projects highlight -->
+    <div class="fade grid md:grid-cols-3 gap-5">
+      <div class="bg-site border border-gray-200 rounded-2xl p-6">
+        <div class="inline-flex px-2.5 py-1 rounded-pill text-[11px] font-bold bg-teal/10 text-teal-dark border border-teal/20 mb-3">Lieferkette</div>
+        <h4 class="font-black text-[15px] text-navy mb-2">Lieferketten-Stabilisierung</h4>
+        <p class="text-[13px] text-muted leading-relaxed">Stabilisierung der Lieferkette in der Aluminiumschmiedebranche — Krisenintervention mit messbarem Ergebnis innerhalb kurzer Zeit.</p>
+      </div>
+      <div class="bg-site border border-gray-200 rounded-2xl p-6">
+        <div class="inline-flex px-2.5 py-1 rounded-pill text-[11px] font-bold bg-navy/5 text-navy border border-navy/10 mb-3">Lithografie</div>
+        <h4 class="font-black text-[15px] text-navy mb-2">Entwicklungsprojekte Lithografiesysteme</h4>
+        <p class="text-[13px] text-muted leading-relaxed">Projektleitung für hochkomplexe Lithografiesystem-Entwicklung bei ASML Berlin — termingerecht und normkonform.</p>
+      </div>
+      <div class="bg-site border border-gray-200 rounded-2xl p-6">
+        <div class="inline-flex px-2.5 py-1 rounded-pill text-[11px] font-bold bg-coral/8 text-coral border border-coral/15 mb-3">KI &amp; Vertrieb</div>
+        <h4 class="font-black text-[15px] text-navy mb-2">KI-Vertriebslösungen</h4>
+        <p class="text-[13px] text-muted leading-relaxed">Entwicklung und Implementierung KI-gestützter Vertriebslösungen — von der Konzeption bis zur produktiven Nutzung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-24 bg-site">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade text-center mb-12">
+      <h2 class="text-[28px] md:text-[44px] font-black tracking-[-0.8px] md:tracking-[-1.2px] text-navy">Häufige Fragen.</h2>
+    </div>
+    <div class="fade grid md:grid-cols-2 gap-3.5">
+      <div class="space-y-3">
+        <div class="faq-item open border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Was ist Interim Management?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Interim Management bedeutet: ein erfahrener Manager übernimmt auf Zeit eine Führungsrolle in Ihrem Unternehmen — mit voller operativer Verantwortung, klaren Zielen und messbaren Ergebnissen. Keine Konzepte, kein Coaching. Direkte Wirkung.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Für welche Unternehmen ist M14 Management geeignet?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">M14 Management ist spezialisiert auf industrielle Unternehmen — Automotive, Medizintechnik, Maschinenbau, Luft- und Raumfahrt, Robotik. Typische Auftraggeber sind mittelständische Unternehmen oder Tochtergesellschaften internationaler Konzerne, die schnelle, operative Unterstützung benötigen.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Wie schnell kann M14 Management einspringen?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Sehr schnell. Interim Management lebt von der Geschwindigkeit. Nach einem ersten Gespräch und dem Auftragsklärung kann M14 Management in der Regel innerhalb weniger Tage operativ vor Ort sein.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Was unterscheidet Interim Management von klassischer Beratung?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Berater liefern Empfehlungen. Interim Manager liefern Ergebnisse. M14 Management übernimmt operative Verantwortung, führt Teams, trifft Entscheidungen und haftet für den Projekterfolg — nicht für Präsentationen.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Welche Ergebnisse wurden erzielt?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Dokumentierte Ergebnisse aus realen Projekten: Umsatzverdopplung, +48% Produktivitätssteigerung, −25% Zykluszeit-Reduktion, Lieferketten-Stabilisierung, Aufbau kompletter Entwicklungsabteilungen sowie erfolgreiche KI-Implementierungen im Vertrieb.</div></div>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            In welchen Branchen ist Holger Merkt tätig?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Automotive, Medizintechnik, Maschinenbau, Luft- und Raumfahrt, Robotik, Optik und verwandte Hightech-Industrien. Referenzkunden sind u.a. ASML Berlin, DLR, Roto Frank, Henke-Sass Wolf und IPR.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Wie läuft eine Zusammenarbeit ab?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Erstkontakt und Auftragsklärung → kurze Analysephase vor Ort → operative Übernahme der vereinbarten Führungsrolle → regelmäßige Reportings → geordnete Übergabe. Der Fokus liegt immer auf dem schnellen, messbaren Ergebnis.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Kann M14 Management auch als Interim CEO einspringen?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Ja. M14 Management übernimmt auf Wunsch die vollständige Geschäftsführung auf Zeit — als Interim CEO oder COO. Das ist besonders relevant bei Führungsvakanz, Restrukturierung oder strategischen Neuausrichtungen.</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Wo ist M14 Management tätig?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">M14 Management mit Sitz in Spaichingen (Baden-Württemberg) ist deutschlandweit und international tätig — Referenzkunden reichen von Deutschland über Polen bis in die Niederlande (ASML).</div></div>
+        </div>
+        <div class="faq-item border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <div class="faq-q px-5 font-semibold text-sm text-navy cursor-pointer flex justify-between items-center gap-4 hover:bg-site transition-colors select-none" onclick="toggleFaq(this)" style="padding-top:18px;padding-bottom:18px">
+            Wie nehme ich Kontakt auf?
+            <span class="faq-ico w-[22px] h-[22px] rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 text-[15px] leading-none text-navy">+</span>
+          </div>
+          <div class="faq-ans"><div class="px-5 pb-4 text-sm text-muted leading-[1.75]">Per E-Mail an h.merkt@m14-management.de oder direkt telefonisch unter +49 172 7177698. Das Erstgespräch ist unverbindlich und kostenlos.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="py-24 bg-white">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="fade grid md:grid-cols-2 gap-8 md:gap-16 items-start">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-pill text-xs font-semibold bg-teal/10 text-teal-dark border border-teal/25 mb-5">
+          <span class="badge-dot w-2 h-2 rounded-full bg-teal"></span> Kontakt
+        </div>
+        <h2 class="text-[40px] font-black tracking-[-1.2px] text-navy mb-4">Sprechen wir.</h2>
+        <p class="text-[16px] text-muted leading-relaxed mb-8 max-w-[380px]">Das Erstgespräch ist unverbindlich und kostenlos. Schildern Sie Ihre Situation — M14 Management findet die passende Lösung.</p>
+        <div class="space-y-4">
+          <a href="tel:+491727177698" class="flex items-center gap-4 group no-underline">
+            <div class="w-11 h-11 rounded-xl bg-site border border-gray-200 flex items-center justify-center group-hover:border-teal group-hover:bg-teal/5 transition-all flex-shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.82a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] text-muted font-medium uppercase tracking-wide">Telefon</div>
+              <div class="text-[15px] font-semibold text-navy group-hover:text-teal-dark transition-colors">+49 172 7177698</div>
+            </div>
+          </a>
+          <a href="mailto:h.merkt@m14-management.de" class="flex items-center gap-4 group no-underline">
+            <div class="w-11 h-11 rounded-xl bg-site border border-gray-200 flex items-center justify-center group-hover:border-teal group-hover:bg-teal/5 transition-all flex-shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] text-muted font-medium uppercase tracking-wide">E-Mail</div>
+              <div class="text-[15px] font-semibold text-navy group-hover:text-teal-dark transition-colors">h.merkt@m14-management.de</div>
+            </div>
+          </a>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-site border border-gray-200 flex items-center justify-center flex-shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] text-muted font-medium uppercase tracking-wide">Adresse</div>
+              <div class="text-[15px] font-semibold text-navy">Vorgasse 13, 78549 Spaichingen</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-site border border-gray-200 rounded-2xl p-8">
+        <h3 class="font-black text-[20px] text-navy mb-6 tracking-[-0.3px]">Direkte Anfrage</h3>
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-semibold text-muted uppercase tracking-wide block mb-1.5">Vorname</label>
+              <input type="text" placeholder="Max" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy placeholder:text-gray-300 focus:outline-none focus:border-teal transition-colors bg-white">
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-muted uppercase tracking-wide block mb-1.5">Nachname</label>
+              <input type="text" placeholder="Mustermann" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy placeholder:text-gray-300 focus:outline-none focus:border-teal transition-colors bg-white">
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-muted uppercase tracking-wide block mb-1.5">E-Mail</label>
+            <input type="email" placeholder="max@unternehmen.de" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy placeholder:text-gray-300 focus:outline-none focus:border-teal transition-colors bg-white">
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-muted uppercase tracking-wide block mb-1.5">Unternehmen</label>
+            <input type="text" placeholder="Ihr Unternehmen GmbH" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy placeholder:text-gray-300 focus:outline-none focus:border-teal transition-colors bg-white">
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-muted uppercase tracking-wide block mb-1.5">Ihre Situation / Anfrage</label>
+            <textarea rows="4" placeholder="Beschreiben Sie kurz, wobei wir Ihnen helfen können..." class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy placeholder:text-gray-300 focus:outline-none focus:border-teal transition-colors bg-white resize-none"></textarea>
+          </div>
+          <button class="w-full px-6 py-3 rounded-pill text-sm font-semibold bg-navy text-white hover:bg-navy-light hover:-translate-y-px transition-all">Nachricht absenden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-navy pt-12">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-12">
+    <div class="flex flex-col md:flex-row justify-between md:items-start gap-6 pb-8 md:pb-10">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <img src="brand_assets/logo.jpg" alt="M14 Management" class="h-8 w-auto object-contain rounded opacity-90">
+        </div>
+        <p class="text-[13px] text-white/40 mt-1">Technik. Struktur. Wirkung.</p>
+        <p class="text-[12px] text-white/30 mt-1">Vorgasse 13 · 78549 Spaichingen</p>
+      </div>
+      <div class="flex flex-col md:items-end gap-1.5">
+        <a href="tel:+491727177698" class="text-[13px] text-white/50 hover:text-white/90 transition-colors no-underline">+49 172 7177698</a>
+        <a href="mailto:h.merkt@m14-management.de" class="text-[13px] text-white/50 hover:text-white/90 transition-colors no-underline">h.merkt@m14-management.de</a>
+      </div>
+    </div>
+    <div class="border-t border-white/8 py-4 flex justify-center gap-6 flex-wrap">
+      <a href="#" class="text-xs text-white/35 hover:text-white/80 transition-colors no-underline">Impressum</a>
+      <a href="#" class="text-xs text-white/35 hover:text-white/80 transition-colors no-underline">Datenschutzerklärung</a>
+      <a href="#kontakt" class="text-xs text-white/35 hover:text-white/80 transition-colors no-underline">Kontakt</a>
+      <span class="text-xs text-white/20">© 2025 M14 Management Holger Merkt</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const canvas = document.getElementById('shaderCanvas');
+  if (!canvas) return;
+
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
+  if (!gl) return;
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  const vsSource = `
+    attribute vec4 aVertexPosition;
+    void main() { gl_Position = aVertexPosition; }
+  `;
+
+  const fsSource = `
+    precision highp float;
+    uniform vec2 iResolution;
+    uniform float iTime;
+
+    const float overallSpeed = 0.15;
+    const float gridSmoothWidth = 0.015;
+    const float axisWidth = 0.05;
+    const float majorLineWidth = 0.025;
+    const float minorLineWidth = 0.0125;
+    const float majorLineFrequency = 5.0;
+    const float minorLineFrequency = 1.0;
+    const float scale = 5.0;
+    const vec4 lineColor = vec4(0.976, 0.451, 0.086, 1.0);
+    const float minLineWidth = 0.01;
+    const float maxLineWidth = 0.18;
+    const float lineSpeed = 1.0 * overallSpeed;
+    const float lineAmplitude = 1.0;
+    const float lineFrequency = 0.2;
+    const float warpSpeed = 0.2 * overallSpeed;
+    const float warpFrequency = 0.5;
+    const float warpAmplitude = 1.0;
+    const float offsetFrequency = 0.5;
+    const float offsetSpeed = 1.33 * overallSpeed;
+    const float minOffsetSpread = 0.6;
+    const float maxOffsetSpread = 2.0;
+    const int linesPerGroup = 14;
+
+    #define drawSmoothLine(pos, halfWidth, t) smoothstep(halfWidth, 0.0, abs(pos - (t)))
+    #define drawCrispLine(pos, halfWidth, t) smoothstep(halfWidth + gridSmoothWidth, halfWidth, abs(pos - (t)))
+    #define drawCircle(pos, radius, coord) smoothstep(radius + gridSmoothWidth, radius, length(coord - (pos)))
+
+    float random(float t) {
+      return (cos(t) + cos(t * 1.3 + 1.3) + cos(t * 1.4 + 1.4)) / 3.0;
+    }
+
+    float getPlasmaY(float x, float hFade, float offset) {
+      return random(x * lineFrequency + iTime * lineSpeed) * hFade * lineAmplitude + offset;
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / iResolution.xy;
+      vec2 space = (gl_FragCoord.xy - iResolution.xy / 2.0) / iResolution.x * 2.0 * scale;
+
+      float hFade = 1.0 - (cos(uv.x * 6.28) * 0.5 + 0.5);
+      float vFade = 1.0 - (cos(uv.y * 6.28) * 0.5 + 0.5);
+
+      space.y += random(space.x * warpFrequency + iTime * warpSpeed) * warpAmplitude * (0.5 + hFade);
+      space.x += random(space.y * warpFrequency + iTime * warpSpeed + 2.0) * warpAmplitude * hFade;
+
+      float totalLine = 0.0;
+      for (int l = 0; l < linesPerGroup; l++) {
+        float nli = float(l) / float(linesPerGroup);
+        float offsetTime = iTime * offsetSpeed;
+        float offsetPos = float(l) + space.x * offsetFrequency;
+        float rand = random(offsetPos + offsetTime) * 0.5 + 0.5;
+        float halfWidth = mix(minLineWidth, maxLineWidth, rand * hFade) / 2.0;
+        float offset = random(offsetPos + offsetTime * (1.0 + nli)) * mix(minOffsetSpread, maxOffsetSpread, hFade);
+        float linePos = getPlasmaY(space.x, hFade, offset);
+        float line = drawSmoothLine(linePos, halfWidth, space.y) / 2.0
+                   + drawCrispLine(linePos, halfWidth * 0.15, space.y);
+        float circleX = mod(float(l) + iTime * lineSpeed, 25.0) - 12.0;
+        vec2 circlePos = vec2(circleX, getPlasmaY(circleX, hFade, offset));
+        float circle = drawCircle(circlePos, 0.01, space) * 4.0;
+        totalLine += (line + circle) * rand;
+      }
+
+      totalLine = clamp(totalLine * vFade, 0.0, 1.0);
+      vec3 orange = vec3(0.976, 0.451, 0.086);
+      gl_FragColor = vec4(orange, totalLine * 0.75);
+    }
+  `;
+
+  function loadShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
+    return s;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, loadShader(gl.VERTEX_SHADER, vsSource));
+  gl.attachShader(prog, loadShader(gl.FRAGMENT_SHADER, fsSource));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+  const posLoc = gl.getAttribLocation(prog, 'aVertexPosition');
+  const resLoc = gl.getUniformLocation(prog, 'iResolution');
+  const timeLoc = gl.getUniformLocation(prog, 'iTime');
+
+  function resize() {
+    const section = canvas.parentElement;
+    canvas.width = section.offsetWidth;
+    canvas.height = section.offsetHeight;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas.parentElement);
+  resize();
+
+  let startTime = performance.now();
+  let raf;
+  function render() {
+    const t = (performance.now() - startTime) / 1000;
+    gl.clearColor(0.0, 0.0, 0.0, 0.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.uniform2f(resLoc, canvas.width, canvas.height);
+    gl.uniform1f(timeLoc, t);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(posLoc);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    raf = requestAnimationFrame(render);
+  }
+
+  const section = canvas.parentElement;
+  const io = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { if (!raf) render(); }
+    else { cancelAnimationFrame(raf); raf = null; }
+  });
+  io.observe(section);
+})();
+</script>
+
+<script>
+(function() {
+  const container = document.getElementById('bgPaths');
+  if (!container) return;
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 696 316');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
+  container.appendChild(svg); // must be in DOM before getTotalLength()
+
+  const keyframes = [];
+
+  for (let i = 0; i < 36; i++) {
+    const sx   = -(380 - i*5), sy   = -189 + i*6;
+    const cp1x = -(312 - i*5), cp1y =  216 - i*6;
+    const cp2x =  152 - i*5,   cp2y =  343 - i*6;
+    const ex   =  616 - i*5,   ey   =  470 - i*6;
+
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${sx} ${sy} C${cp1x} ${cp1y} ${cp2x} ${cp2y} ${ex} ${ey}`);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', `rgba(11,45,110,${(0.07 + i * 0.016).toFixed(3)})`);
+    p.setAttribute('stroke-width', (0.4 + i * 0.03).toFixed(2));
+    svg.appendChild(p);
+
+    const len = p.getTotalLength();
+    // dash 55% + gap 45% = exactly one full cycle → seamless loop
+    p.setAttribute('stroke-dasharray', `${(len * 0.55).toFixed(1)} ${(len * 0.45).toFixed(1)}`);
+
+    // Per-path keyframe with exact numeric end value — no calc, no custom properties
+    const name = `bp${i}`;
+    keyframes.push(`@keyframes ${name}{to{stroke-dashoffset:${(-len).toFixed(1)}}}`);
+    p.style.animation = `${name} ${(25 + i * 0.65).toFixed(1)}s ${(-(i * 1.05)).toFixed(1)}s linear infinite`;
+  }
+
+  // Inject all keyframes in one <style> block
+  const st = document.createElement('style');
+  st.textContent = keyframes.join('\n');
+  document.head.appendChild(st);
+})();
+</script>
+
+<script>
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.add('hidden');
+}
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
